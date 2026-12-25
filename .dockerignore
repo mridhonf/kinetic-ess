@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+storage
+private
+tests
+tools
+*.sql
+*.zip
+*.csv
+*.log
+README.md
+supabase

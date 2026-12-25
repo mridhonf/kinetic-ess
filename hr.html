@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="theme-color" content="#1e40af">
+        <title>Kinetic ESS — HR Admin</title>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+        <link rel="stylesheet" href="assets/style.css?v=3.2.0">
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+        <script src="assets/common.js?v=3.2.0" defer></script>
+        <script src="assets/hr.js?v=3.2.0" defer></script>
+    </head>
+    <body class="hr-body">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="#dashboard"><span class="brand-logo">K</span><span>Kinetic ESS<small>HR ADMIN PORTAL</small></span></a>
+            <span class="nav-label">WORKSPACE</span>
+            <nav aria-label="Navigasi HR">
+                <button data-page="dashboard"><span data-icon="home"></span>Dashboard Monitoring</button>
+                <button data-page="attendance"><span data-icon="pin"></span>Live Attendance & GPS</button>
+                <button data-page="employees"><span data-icon="users"></span>Data Karyawan</button>
+                <button data-page="departments"><span data-icon="grid"></span>Departemen</button>
+                <button data-page="positions"><span data-icon="grid"></span>Jabatan</button>
+                <button data-page="profile"><span data-icon="user"></span>Profil HR</button>
+                <button data-page="leave"><span data-icon="calendar"></span>Pengajuan Cuti <span id="leave-count"></span></button>
+                <button data-page="kaizen"><span data-icon="bulb"></span>Kaizen Teian <span id="kaizen-count"></span></button>
+                <button data-page="announcements"><span data-icon="bulb"></span>Pengumuman HR</button>
+                <button data-page="settings"><span data-icon="settings"></span>Pengaturan</button>
+            </nav>
+            <div class="sidebar-foot">
+                <div id="hr-side-avatar" class="avatar-host">
+                </div>
+                <div>
+                    <strong id="hr-name">Admin HR</strong>
+                    <small>Administrator</small>
+                </div>
+                <button class="icon-button" id="logout" aria-label="Keluar"><span data-icon="logout"></span></button>
+            </div>
+        </aside>
+        <div class="hr-shell">
+            <header class="hr-header">
+                <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false"><span data-icon="menu"></span></button>
+                <span class="muted">Human Resources / <strong id="breadcrumb">Dashboard</strong></span>
+                <div class="header-right">
+                    <span class="live-dot"></span>
+                    <span id="refresh-status">Terhubung</span>
+                    <span id="hr-top-avatar" class="avatar-host"></span>
+                </div>
+            </header>
+            <main class="hr-main" id="hr-main">
+                <p>Memuat data...</p>
+            </main>
+        </div>
+        <div id="toast" role="status" hidden>
+        </div>
+        <dialog id="dialog">
+            <div id="dialog-content">
+            </div>
+        </dialog>
+    </body>
+</html>

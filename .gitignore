@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+storage/
+private/
+data.php
+*.backup
+*.log
+*.csv
+migration-private*

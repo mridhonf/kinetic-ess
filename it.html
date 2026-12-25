@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Kinetic ESS — Tim IT</title>
+        <link rel="stylesheet" href="assets/style.css?v=3.2.1">
+        <script defer src="assets/common.js?v=3.2.0"></script>
+        <script defer src="assets/it.js?v=3.2.0"></script>
+    </head>
+    <body>
+        <main class="it-shell">
+            <a class="brand" href="index.html"><span class="brand-logo">K</span><span>Kinetic ESS<small>IT ACCESS PORTAL</small></span></a>
+            <section class="card" id="it-login">
+                <h1>Akses Tim IT</h1>
+                <p class="muted">Khusus akun IT yang dibuat melalui server.</p>
+                <form id="it-login-form">
+                    <label>NIK IT<input name="nik" autocomplete="username" required></label>
+                    <label>Kata sandi<input name="password" type="password" autocomplete="current-password" required></label>
+                    <button type="submit" class="primary">Masuk sebagai IT</button>
+                </form>
+                <p id="it-login-error" class="error-text" role="alert"></p>
+            </section>
+            <section id="it-panel" hidden>
+                <div class="card">
+                    <div class="section-heading">
+                        <h1>Kelola akun HR</h1>
+                        <button id="it-logout" class="secondary">Keluar</button>
+                    </div>
+                    <p id="it-user" class="muted"></p>
+                    <form id="hr-create-form">
+                        <label>NIK HR<input name="nik" maxlength="50" required></label>
+                        <label>Nama lengkap<input name="name" maxlength="120" required></label>
+                        <label>Kata sandi awal<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+                        <button type="submit" class="primary">Buat akun HR</button>
+                    </form>
+                </div>
+                <section class="card">
+                    <h2>Daftar akun HR</h2>
+                    <div id="hr-accounts">
+                    </div>
+                </section>
+                <button class="secondary" id="it-password">Ubah kata sandi IT</button>
+            </section>
+            <p><a href="index.html">Kembali ke login utama</a></p>
+        </main>
+        <div id="toast" role="status" hidden>
+        </div>
+        <dialog id="dialog">
+            <div id="dialog-content">
+            </div>
+        </dialog>
+    </body>
+</html>

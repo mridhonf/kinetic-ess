@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="theme-color" content="#1e40af">
+        <title>Kinetic ESS — Masuk</title>
+        <link rel="stylesheet" href="assets/style.css?v=3.2.0">
+        <script src="assets/common.js?v=3.2.0" defer></script>
+        <script src="assets/login.js?v=3.2.0" defer></script>
+    </head>
+    <body class="login-body">
+        <main class="login-shell">
+            <section class="login-brand">
+                <div class="brand">
+                    <span class="brand-logo">K</span>
+                    <span>Kinetic ESS<small>EMPLOYEE SELF SERVICE</small></span>
+                </div>
+                <div>
+                    <span class="eyebrow">WORKFORCE MANAGEMENT</span>
+                    <h1>Kerja lebih mudah.<br>Terhubung setiap hari.</h1>
+                    <p>Satu ruang untuk seluruh karyawan.</p>
+                    <div class="login-pills">
+                        <span>Empowerment</span><br>
+                        <span>Excellence</span><br>
+                        <span>Integrity</span><br>
+                        <span>Service</span><br>
+                        <span>Tenacious</span><br>
+                    </div>
+                </div>
+                <small>© Kinetic ESS • V3.2.0</small>
+            </section>
+            <section class="login-panel">
+                <div class="brand mobile-brand">
+                    <span class="brand-logo">K</span>
+                    <span>Kinetic ESS<small>EMPLOYEE SELF SERVICE</small></span>
+                </div>
+                <span class="eyebrow blue">SELAMAT DATANG</span>
+                <h2>Masuk ke akun Anda</h2>
+                <p class="muted">Masukkan NIK dan kata sandi Anda.</p>
+                <form id="login-form">
+                    <label>NIK<input name="nik" autocomplete="username" required placeholder="Masukkan NIK"></label>
+                    <label>Kata sandi<input name="password" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi"></label>
+                    <button class="primary full" type="submit">Masuk ke aplikasi</button>
+                    <p id="login-message" role="alert" class="error-text"></p>
+                </form>
+            </section>
+        </main>
+    </body>
+</html>
