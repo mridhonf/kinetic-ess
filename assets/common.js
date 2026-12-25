@@ -18,6 +18,7 @@ const paths = {
     check: 'M4 12l5 5L20 6',
     arrow: 'M4 12h16 M14 6l6 6-6 6',
     plus: 'M12 4v16 M4 12h16',
+    download: 'M12 3v12 M7 10l5 5 5-5 M4 16v5h16v-5',
     camera: 'M3 7h5l2-3h4l2 3h5v13H3z M12 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'
 };
 

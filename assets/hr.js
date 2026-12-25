@@ -28,6 +28,8 @@ const active = () => data.employees.filter(u => u.active), person = id => data.e
 const today = () => data.attendance.filter(a => a.date === data.date);
 
 function header(title, sub, actions = '') {
+    if (HRReport.allowed(page))
+        actions += `<button type="button" class="secondary report-button" data-action="report" aria-label="Unduh Report PDF">${icon('download')} Report</button>`;
     return (`<div class="page-heading"><div><span class="eyebrow blue">HR MANAGEMENT PORTAL</span>` +
         `<h1>${esc(title)}</h1><p class="muted">${esc(sub)}</p></div><div class="actions">${actions}</div>` +
         `</div>`);
@@ -487,6 +489,17 @@ document.addEventListener('click', e => {
     }
     if (b.id === 'logout')
         logout();
+    if (b.dataset.action === 'report') {
+        // Export data already authorized by the HR dashboard API. No changes to Supabase.
+        const currentPage = page, snapshot = data;
+        const filters = {filter, depFilter, dateFilter, requestFilter};
+        b.disabled = true;
+        HRReport.download(currentPage, snapshot, filters)
+            .then(() => toast('Report PDF berhasil diunduh.'))
+            .catch(e => toast(e.message || 'Report PDF gagal dibuat.', true))
+            .finally(() => { b.disabled = false; });
+        return;
+    }
     if (b.dataset.action === 'refresh')
         busy(b, () => refresh());
     if (b.dataset.action === 'employee-add')
